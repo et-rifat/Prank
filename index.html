@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>⚠️ সতর্কতা ⚠️</title>
+<style>
+/* ===== Body & General ===== */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    background: black;
+    color: red;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    animation: bgPulse 1s infinite alternate;
+}
+
+/* ===== Background Pulse ===== */
+@keyframes bgPulse {
+    0% { background-color: black; }
+    25% { background-color: darkred; }
+    50% { background-color: maroon; }
+    75% { background-color: crimson; }
+    100% { background-color: black; }
+}
+
+/* ===== Title ===== */
+h1 {
+    font-size: 4em;
+    color: yellow;
+    text-shadow: 0 0 10px red, 0 0 20px orange, 0 0 30px yellow, 0 0 50px white;
+    animation: flickerGlitch 0.8s infinite;
+}
+
+@keyframes flickerGlitch {
+    0%,19%,21%,23%,25%,54%,56%,100% {opacity:1; transform:translate(0,0);}
+    20%,22%,24%,55% {opacity:0.2; transform:translate(-5px,2px) skewX(5deg);}
+}
+
+/* ===== Messages ===== */
+#messages {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: white;
+    text-shadow: 0 0 5px red, 0 0 10px orange, 0 0 15px yellow;
+    animation: shakeText 0.5s infinite, colorFlicker 2s infinite alternate;
+}
+
+@keyframes shakeText {
+    0% {transform: translate(0,0);}
+    10% {transform: translate(-2px,2px);}
+    20% {transform: translate(2px,-2px);}
+    30% {transform: translate(-2px,-2px);}
+    40% {transform: translate(2px,2px);}
+    50% {transform: translate(-1px,1px);}
+    60% {transform: translate(1px,-1px);}
+    70% {transform: translate(-2px,2px);}
+    80% {transform: translate(2px,-2px);}
+    90% {transform: translate(-1px,1px);}
+    100% {transform: translate(0,0);}
+}
+
+@keyframes colorFlicker {
+    0% { color: white; text-shadow: 0 0 5px red; }
+    25% { color: orange; text-shadow: 0 0 10px yellow; }
+    50% { color: yellow; text-shadow: 0 0 15px orange; }
+    75% { color: white; text-shadow: 0 0 20px red; }
+    100% { color: orange; text-shadow: 0 0 25px yellow; }
+}
+
+/* ===== Images ===== */
+img {
+    margin-top: 15px;
+    max-width: 250px;
+    border: 4px dashed red;
+    box-shadow: 0 0 25px yellow, 0 0 50px orange;
+    animation: shake 0.3s infinite, glitch 1s infinite, glow 1.5s infinite alternate;
+}
+
+@keyframes shake {
+    0% { transform: translate(2px,2px) rotate(0deg); }
+    25% { transform: translate(-2px,-2px) rotate(-2deg); }
+    50% { transform: translate(2px,-2px) rotate(2deg); }
+    75% { transform: translate(-2px,2px) rotate(-1deg); }
+    100% { transform: translate(2px,-2px) rotate(0deg); }
+}
+
+@keyframes glitch {
+    0% { clip: rect(10px,9999px,50px,0); transform: skew(0.5deg);}
+    20% { clip: rect(60px,9999px,90px,0); transform: skew(-0.5deg);}
+    40% { clip: rect(30px,9999px,70px,0); transform: skew(0.5deg);}
+    60% { clip: rect(50px,9999px,80px,0); transform: skew(-0.5deg);}
+    80% { clip: rect(20px,9999px,60px,0); transform: skew(0.5deg);}
+    100% { clip: rect(10px,9999px,50px,0); transform: skew(0deg);}
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 25px yellow, 0 0 50px orange; }
+    50% { box-shadow: 0 0 40px red, 0 0 70px yellow; }
+    100% { box-shadow: 0 0 25px yellow, 0 0 50px orange; }
+}
+
+/* ===== Countdown ===== */
+#countdown {
+    font-size: 2.5em;
+    color: orange;
+    margin-top: 20px;
+    text-shadow: 0 0 10px red, 0 0 20px orange;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); color: orange; }
+    50% { transform: scale(1.1); color: red; }
+    100% { transform: scale(1); color: orange; }
+}
+
+/* ===== Particles ===== */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: red;
+    animation: floatParticle 2s linear infinite;
+}
+@keyframes floatParticle {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(100px,-50px); }
+    50% { transform: translate(-100px,100px); }
+    75% { transform: translate(50px,-100px); }
+    100% { transform: translate(0,0); }
+}
+
+/* ===== CRT Overlay ===== */
+#crtOverlay {
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: repeating-linear-gradient(
+        rgba(255,0,0,0.05) 0 1px,
+        transparent 1px 2px
+    );
+    pointer-events:none;
+    animation: scanline 0.5s linear infinite;
+}
+@keyframes scanline { 0%{opacity:0.2;} 50%{opacity:0.5;} 100%{opacity:0.2;} }
+
+/* ===== Extra Layered Shakes ===== */
+.layer1, .layer2, .layer3 {
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    pointer-events:none;
+}
+.layer1 { animation: jitter1 1s infinite; }
+.layer2 { animation: jitter2 0.7s infinite; }
+.layer3 { animation: jitter3 0.5s infinite; }
+
+@keyframes jitter1 {0%{transform:translate(0,0);}50%{transform:translate(3px,-3px);}100%{transform:translate(0,0);}}
+@keyframes jitter2 {0%{transform:translate(0,0);}50%{transform:translate(-2px,2px);}100%{transform:translate(0,0);}}
+@keyframes jitter3 {0%{transform:translate(0,0);}50%{transform:translate(1px,-1px);}100%{transform:translate(0,0);}}
+</style>
+</head>
+<body>
+<h1>⚠️ সতর্কতা: মনিটরিং চলছে ⚠️</h1>
+<div id="messages">সতর্কতা শুরু হচ্ছে...</div>
+<div id="countdown"></div>
+<div id="crtOverlay"></div>
+<div class="layer1"></div>
+<div class="layer2"></div>
+<div class="layer3"></div>
+<audio id="alertSound" src="https://www.soundjay.com/button/sounds/button-16.mp3" preload="auto"></audio>
+
+<script>
+(function(){
+    const messages = [
+        "রাদিয়াত ফেরদৌস আমার বন্ধু, তার প্রতি সম্মান রাখুন।",
+        "ইমরান এবং মৌলি, আপনার ছবি এবং কথোপকথন সংরক্ষিত হয়েছে!",
+        "আমি আপনাদের দ্বিতীয়বার সতর্ক করছি।",
+        "পরবর্তীবার বড় ধরনের সতর্কতা হবে।",
+        "আপনার কাজের জন্য প্রতিফলন করুন এবং রেডিয়াত ফেরদৌসকে ক্ষমা করুন।",
+        "এই আপনার শেষ সুযোগ, সঠিক পদক্ষেপ নিন!",
+        "আপনার আচরণ গ্রহণযোগ্য নয়।",
+        "আপনার সকল কাজ লক্ষ্য করা হচ্ছে।"
+    ];
+    const images = [
+        "https://i.imgur.com/yourimage1.jpg",
+        "https://i.imgur.com/yourimage2.jpg"
+    ];
+    const msgDiv = document.getElementById("messages");
+    const countdownDiv = document.getElementById("countdown");
+    const alertSound = document.getElementById("alertSound");
+    let countdown = 10;
+
+    function updateMessage() {
+        const idx = Math.floor(Math.random()*messages.length);
+        msgDiv.innerHTML = messages[idx]+"<br><img src='"+images[idx%images.length]+"'>";
+        alertSound.play();
+    }
+
+    setInterval(updateMessage, 3000);
+
+    const timer = setInterval(()=>{
+        countdownDiv.innerHTML="পরবর্তী সতর্কতা পর্যন্ত সময়: "+countdown+"s";
+        if(countdown<=0){
+            clearInterval(timer);
+            countdownDiv.innerHTML="সতর্কতা জারি হয়েছে!";
+            alertSound.play();
+        } else countdown--;
+    },1000);
+
+    // Create particles
+    for(let i=0;i<300;i++){
+        const p=document.createElement("div");
+        p.className="particle";
+        p.style.top=Math.random()*window.innerHeight+"px";
+        p.style.left=Math.random()*window.innerWidth+"px";
+        p.style.width=(2+Math.random()*4)+"px";
+        p.style.height=(2+Math.random()*4)+"px";
+        p.style.backgroundColor=`rgb(${200+Math.random()*55},0,0)`;
+        document.body.appendChild(p);
+    }
+
+    // Console logs
+    setInterval(()=>{
+        console.log("ALERT LOG: অবৈধ কার্যক্রম শনাক্ত করা হয়েছে - "+new Date().toLocaleTimeString());
+    },500);
+
+})();
+</script>
+</body>
+</html>
